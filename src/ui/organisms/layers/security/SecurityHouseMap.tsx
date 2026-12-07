@@ -14,7 +14,7 @@ export interface SecurityHouseMapProps {
 
 const roomLabel = (name: string): string => {
   const short = name.length > 12 ? `${name.slice(0, 11)}…` : name;
-  return short.toLocaleUpperCase();
+  return short.toUpperCase();
 };
 
 /**

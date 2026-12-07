@@ -48,7 +48,7 @@ export const BatteryRing = ({
               justifyContent: "center",
             }}
           >
-            <span className={c("big-read")} style={{ fontSize: 38 }}>
+            <span className={c("big-read")} style={{ fontSize: "2.375rem" }}>
               {fmt(value, 0, language)}
               <small>%</small>
             </span>

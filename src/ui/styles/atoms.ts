@@ -46,6 +46,12 @@ export const atomsStyles: Record<string, string> = {
     _light: {
       "&.on::after": { background: "var(--bg-0)" },
     },
+    _forcedColors: {
+      borderColor: "ButtonText",
+      "&::after": { background: "ButtonText" },
+      "&.on": { background: "Highlight", borderColor: "Highlight" },
+      "&.on::after": { background: "Canvas" },
+    },
   }),
   btn: css({
     display: "inline-flex",
@@ -65,16 +71,18 @@ export const atomsStyles: Record<string, string> = {
     transition:
       "color 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease",
     "&:disabled": { opacity: 0.45, cursor: "not-allowed" },
-    "&:hover": {
-      color: "var(--text)",
-      borderColor: "var(--text-2)",
-      background: "var(--panel-2)",
+    _canHover: {
+      "&:hover": {
+        color: "var(--text)",
+        borderColor: "var(--text-2)",
+        background: "var(--panel-2)",
+      },
     },
     "&.primary": {
       color: "var(--bg-0)",
       background: "var(--text)",
       borderColor: "var(--text)",
-      "&:hover": { opacity: 0.9, color: "var(--bg-0)" },
+      _canHover: { "&:hover": { opacity: 0.9, color: "var(--bg-0)" } },
     },
     "&.danger": {
       color: "var(--coral-text)",
@@ -113,16 +121,21 @@ export const atomsStyles: Record<string, string> = {
       color: "var(--text-2)",
       transition:
         "color 0.18s ease, background 0.18s ease, border-color 0.18s ease",
-      "&:hover": { color: "var(--text)", background: "var(--panel-2)" },
+      _canHover: {
+        "&:hover": { color: "var(--text)", background: "var(--panel-2)" },
+        "&:disabled:hover": {
+          color: "var(--text-2)",
+          background: "transparent",
+        },
+      },
       "&:disabled": { opacity: 0.4, cursor: "not-allowed" },
-      "&:disabled:hover": { color: "var(--text-2)", background: "transparent" },
       "& .ico": { width: "15px", height: "15px" },
     },
     "& .val": {
       minWidth: "56px",
       textAlign: "center",
       fontFamily: "var(--serif)",
-      fontSize: "24px",
+      fontSize: "1.5rem",
       fontVariantNumeric: "tabular-nums",
       "& small": {
         fontFamily: "var(--sans)",
@@ -152,7 +165,10 @@ export const atomsStyles: Record<string, string> = {
       transition:
         "color 0.2s ease, background 0.2s ease, border-color 0.2s ease",
       "&.active": { background: "var(--panel-2)", color: "var(--text)" },
-      "&:hover:not(.active)": { color: "var(--text-2)" },
+      _canHover: { "&:hover:not(.active)": { color: "var(--text-2)" } },
+      _forcedColors: {
+        "&.active": { background: "Highlight", color: "Canvas" },
+      },
     },
   }),
   range: css({
@@ -301,6 +317,10 @@ export const atomsStyles: Record<string, string> = {
         "linear-gradient(180deg, var(--amber), color-mix(in srgb, var(--amber) 30%, transparent))",
       opacity: 1,
     },
+    _forcedColors: {
+      "& .bar": { background: "CanvasText", opacity: 1 },
+      "& .day.today .bar": { background: "Highlight" },
+    },
     "& .day-label": {
       fontSize: "var(--arcus-fs-micro)",
       letterSpacing: "0.12em",
@@ -408,7 +428,7 @@ export const atomsStyles: Record<string, string> = {
   }),
   "flow-val": css({
     fontFamily: "var(--serif)",
-    fontSize: "17px",
+    fontSize: "1.0625rem",
     fill: "var(--text)",
   }),
   "flow-unit": css({
@@ -476,7 +496,7 @@ export const atomsStyles: Record<string, string> = {
     "& .v": {
       marginTop: "5px",
       fontFamily: "var(--serif)",
-      fontSize: "23px",
+      fontSize: "1.4375rem",
       lineHeight: 1,
       fontVariantNumeric: "tabular-nums",
     },
@@ -525,8 +545,10 @@ export const atomsStyles: Record<string, string> = {
   }),
   "alert-row": css({
     cursor: "pointer",
-    "&:hover .row-name": { color: "var(--text)" },
-    "&:hover .row-link": { color: "var(--accent-text)" },
+    _canHover: {
+      "&:hover .row-name": { color: "var(--text)" },
+      "&:hover .row-link": { color: "var(--accent-text)" },
+    },
   }),
   "alert-dot": css({
     width: "8px",
@@ -535,6 +557,7 @@ export const atomsStyles: Record<string, string> = {
     flex: "0 0 auto",
     background: "var(--sky)",
     boxShadow: "0 0 0 4px color-mix(in srgb, var(--sky) 12%, transparent)",
+    _forcedColors: { background: "CanvasText" },
     "&.crit": {
       background: "var(--coral)",
       boxShadow: "0 0 0 4px color-mix(in srgb, var(--coral) 14%, transparent)",

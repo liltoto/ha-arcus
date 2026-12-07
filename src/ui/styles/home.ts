@@ -31,6 +31,8 @@ export const homeStyles: Record<string, string> = {
     overflowX: "hidden",
     scrollbarWidth: "thin",
     scrollbarColor: "var(--line-strong) transparent",
+    scrollbarGutter: "stable",
+    scrollPaddingTop: "66px",
     overscrollBehavior: "contain",
     "&::-webkit-scrollbar": { width: "6px" },
     "&::-webkit-scrollbar-thumb": {
@@ -160,6 +162,7 @@ export const homeStyles: Record<string, string> = {
       background: "var(--coral)",
       boxShadow: "0 0 0 3px rgba(224, 120, 94, 0.16)",
     },
+    _forcedColors: { "& .dot": { background: "CanvasText" } },
     _phone: {
       height: "36px",
       padding: "0 10px",
@@ -177,10 +180,12 @@ export const homeStyles: Record<string, string> = {
     color: "var(--text-2)",
     background: "var(--panel)",
     transition: "background 0.2s ease, border-color 0.2s ease, color 0.2s ease",
-    "&:hover": {
-      color: "var(--text)",
-      borderColor: "var(--line-strong)",
-      background: "var(--panel-2)",
+    _canHover: {
+      "&:hover": {
+        color: "var(--text)",
+        borderColor: "var(--line-strong)",
+        background: "var(--panel-2)",
+      },
     },
     "& .ico": { width: "17px", height: "17px" },
     _phone: { width: "44px", height: "44px" },
@@ -210,7 +215,7 @@ export const homeStyles: Record<string, string> = {
     padding: "14px 0",
     margin: "-14px 0 -5px",
     transition: "color 0.2s ease",
-    "&:hover": { color: "var(--text-2)" },
+    _canHover: { "&:hover": { color: "var(--text-2)" } },
   }),
   "eyebrow-arrow": css({
     "& .ico": { width: "11px", height: "11px", opacity: 0.6 },
@@ -218,12 +223,12 @@ export const homeStyles: Record<string, string> = {
   greeting: css({
     fontFamily: "var(--serif)",
     fontWeight: 500,
-    fontSize: "clamp(36px, 5.2cqw, 66px)",
+    fontSize: "clamp(2.25rem, 5.2cqw, 4.125rem)",
     lineHeight: 0.95,
     letterSpacing: "-0.025em",
     margin: 0,
     textWrap: "balance",
-    _phone: { fontSize: "clamp(32px, 9.5cqw, 44px)" },
+    _phone: { fontSize: "clamp(2rem, 9.5cqw, 2.75rem)" },
     "& em": {
       fontStyle: "italic",
       color: "var(--accent)",
@@ -255,10 +260,10 @@ export const homeStyles: Record<string, string> = {
   }),
   "weather-temp": css({
     fontFamily: "var(--serif)",
-    fontSize: "clamp(26px, 3cqw, 36px)",
+    fontSize: "clamp(1.625rem, 3cqw, 2.25rem)",
     lineHeight: 1,
     letterSpacing: "-0.02em",
-    _phone: { fontSize: "26px" },
+    _phone: { fontSize: "1.625rem" },
   }),
   "weather-sub": css({
     marginTop: "4px",
@@ -344,6 +349,7 @@ export const homeStyles: Record<string, string> = {
       boxShadow: "inset -7px -4px 0 0 #6f6a61",
       filter: "drop-shadow(0 0 12px rgba(74, 70, 63, 0.2))",
     },
+    _forcedColors: { border: "1px solid CanvasText", boxShadow: "none" },
   }),
   stars: css({
     position: "absolute",
@@ -426,6 +432,7 @@ export const homeStyles: Record<string, string> = {
     opacity: 0.55,
     pointerEvents: "none",
     zIndex: 1,
+    _forcedColors: { background: "CanvasText" },
   }),
   "now-bead": css({
     position: "absolute",
@@ -492,10 +499,12 @@ export const homeStyles: Record<string, string> = {
     textAlign: "left",
     transition:
       "border-color 0.2s ease, transform 0.2s ease, background 0.2s ease",
-    "&:hover": {
-      borderColor: "var(--line-strong)",
-      transform: "translateY(-1px)",
-      background: "var(--card-bg-hover)",
+    _canHover: {
+      "&:hover": {
+        borderColor: "var(--line-strong)",
+        transform: "translateY(-1px)",
+        background: "var(--card-bg-hover)",
+      },
     },
     _tablet: { minHeight: "86px" },
     _phone: {
@@ -518,7 +527,7 @@ export const homeStyles: Record<string, string> = {
     zIndex: 2,
     marginTop: "6px",
     fontFamily: "var(--serif)",
-    fontSize: "clamp(24px, 2.6cqw, 32px)",
+    fontSize: "clamp(1.5rem, 2.6cqw, 2rem)",
     lineHeight: 1,
     letterSpacing: "-0.02em",
     fontVariantNumeric: "tabular-nums",
@@ -530,7 +539,7 @@ export const homeStyles: Record<string, string> = {
       letterSpacing: "0.04em",
       marginLeft: "3px",
     },
-    _phone: { fontSize: "24px" },
+    _phone: { fontSize: "1.5rem" },
   }),
   "vital-sub": css({
     position: "relative",
@@ -620,9 +629,11 @@ export const homeStyles: Record<string, string> = {
     background: "color-mix(in srgb, var(--coral) 8%, transparent)",
     textAlign: "left",
     transition: "background 0.2s ease, border-color 0.2s ease",
-    "&:hover": {
-      background: "color-mix(in srgb, var(--coral) 12%, transparent)",
-      borderColor: "color-mix(in srgb, var(--coral) 48%, transparent)",
+    _canHover: {
+      "&:hover": {
+        background: "color-mix(in srgb, var(--coral) 12%, transparent)",
+        borderColor: "color-mix(in srgb, var(--coral) 48%, transparent)",
+      },
     },
     "& .ico": { color: "var(--coral)", width: "18px", height: "18px" },
   }),
@@ -660,12 +671,12 @@ export const homeStyles: Record<string, string> = {
     "& h2": {
       margin: 0,
       fontFamily: "var(--serif)",
-      fontSize: "clamp(24px, 2.5cqw, 32px)",
+      fontSize: "clamp(1.5rem, 2.5cqw, 2rem)",
       fontWeight: 500,
       letterSpacing: "-0.02em",
       lineHeight: 1,
       textWrap: "balance",
-      _phone: { fontSize: "25px" },
+      _phone: { fontSize: "1.5625rem" },
     },
     "& .meta": {
       fontSize: "var(--arcus-fs-label)",
@@ -704,6 +715,8 @@ export const homeStyles: Record<string, string> = {
     position: "relative",
     overflow: "hidden",
     minHeight: "168px",
+    contentVisibility: "auto",
+    containIntrinsicSize: "auto none auto 168px",
     padding:
       "var(--arcus-card-pad) var(--arcus-card-pad) calc(var(--arcus-spark-room) + 8px)",
     border: "1px solid var(--line)",
@@ -713,15 +726,17 @@ export const homeStyles: Record<string, string> = {
     textAlign: "left",
     transition:
       "transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
-    "&:hover": {
-      transform: "translateY(-2px)",
-      borderColor: "var(--line-strong)",
-      boxShadow: "0 14px 38px rgba(0, 0, 0, 0.22)",
-      background:
-        "radial-gradient(130% 120% at 0% 0%, color-mix(in srgb, var(--room) 16%, transparent), transparent 58%), var(--card-bg-hover)",
+    _canHover: {
+      "&:hover": {
+        transform: "translateY(-2px)",
+        borderColor: "var(--line-strong)",
+        boxShadow: "0 14px 38px rgba(0, 0, 0, 0.22)",
+        background:
+          "radial-gradient(130% 120% at 0% 0%, color-mix(in srgb, var(--room) 16%, transparent), transparent 58%), var(--card-bg-hover)",
+      },
+      "&:hover .room-open": { opacity: 1, transform: "none" },
     },
     "&.wide": { gridColumn: "span 2" },
-    "&:hover .room-open": { opacity: 1, transform: "none" },
     "&.wide .room-main": { marginTop: "22px" },
     "&:focus-within": {
       outline: "2px solid var(--focus)",
@@ -747,13 +762,13 @@ export const homeStyles: Record<string, string> = {
   "room-name": css({
     margin: 0,
     fontFamily: "var(--serif)",
-    fontSize: "20px",
+    fontSize: "1.25rem",
     fontWeight: 500,
     letterSpacing: "-0.01em",
     lineHeight: 1.05,
     overflowWrap: "break-word",
     hyphens: "auto",
-    _phone: { fontSize: "18px" },
+    _phone: { fontSize: "1.125rem" },
   }),
   "room-kind": css({
     marginTop: "4px",
@@ -785,19 +800,19 @@ export const homeStyles: Record<string, string> = {
   }),
   "room-temp": css({
     fontFamily: "var(--serif)",
-    fontSize: "clamp(38px, 4.2cqw, 52px)",
+    fontSize: "clamp(2.375rem, 4.2cqw, 3.25rem)",
     lineHeight: 0.9,
     letterSpacing: "-0.035em",
     fontVariantNumeric: "tabular-nums",
     "& sup": {
-      fontSize: "14px",
+      fontSize: "0.875rem",
       verticalAlign: "top",
       lineHeight: 1,
       color: "var(--muted)",
       marginLeft: "2px",
     },
     "&.off": { color: "var(--muted)" },
-    _phone: { fontSize: "36px" },
+    _phone: { fontSize: "2.25rem" },
   }),
   "room-status": css({
     display: "flex",
@@ -822,6 +837,7 @@ export const homeStyles: Record<string, string> = {
     },
     "& .sdot.off": { background: "var(--muted)", opacity: 0.5 },
     "& .sdot.warn": { background: "var(--coral)" },
+    _forcedColors: { "& .sdot": { background: "CanvasText" } },
     _phone: {
       gap: "4px 8px",
       "& span": { fontSize: "var(--arcus-fs-body)", letterSpacing: "0.06em" },
@@ -909,7 +925,7 @@ export const homeStyles: Record<string, string> = {
         gridRow: "auto",
         minHeight: "156px",
       },
-      "& .chapter.large h3": { fontSize: "21px" },
+      "& .chapter.large h3": { fontSize: "1.3125rem" },
       "& .chapter.large .ch-art": { height: "62px" },
     },
   }),
@@ -919,6 +935,8 @@ export const homeStyles: Record<string, string> = {
     display: "flex",
     flexDirection: "column",
     minHeight: "156px",
+    contentVisibility: "auto",
+    containIntrinsicSize: "auto none auto 156px",
     padding: "var(--arcus-card-pad)",
     border: "1px solid var(--line)",
     borderRadius: "20px",
@@ -926,11 +944,13 @@ export const homeStyles: Record<string, string> = {
     textAlign: "left",
     transition:
       "transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
-    "&:hover": {
-      transform: "translateY(-2px)",
-      borderColor: "var(--line-strong)",
-      boxShadow: "0 14px 38px rgba(0, 0, 0, 0.22)",
-      background: "var(--card-bg-hover)",
+    _canHover: {
+      "&:hover": {
+        transform: "translateY(-2px)",
+        borderColor: "var(--line-strong)",
+        boxShadow: "0 14px 38px rgba(0, 0, 0, 0.22)",
+        background: "var(--card-bg-hover)",
+      },
     },
     "&:focus-within": {
       outline: "2px solid var(--focus)",
@@ -940,6 +960,7 @@ export const homeStyles: Record<string, string> = {
       gridColumn: "span 2",
       gridRow: "span 2",
       minHeight: "311px",
+      containIntrinsicSize: "auto none auto 311px",
     },
     "& .num": {
       fontFamily: "var(--mono)",
@@ -963,13 +984,13 @@ export const homeStyles: Record<string, string> = {
     "& h3": {
       margin: "8px 0 0",
       fontFamily: "var(--serif)",
-      fontSize: "21px",
+      fontSize: "1.3125rem",
       fontWeight: 500,
       letterSpacing: "-0.01em",
       lineHeight: 1,
       textWrap: "balance",
     },
-    "&.large h3": { fontSize: "29px" },
+    "&.large h3": { fontSize: "1.8125rem" },
     "& .sum": {
       marginTop: "8px",
       fontSize: "var(--arcus-fs-label)",
@@ -994,7 +1015,7 @@ export const homeStyles: Record<string, string> = {
     },
     "& .big-num": {
       fontFamily: "var(--serif)",
-      fontSize: "42px",
+      fontSize: "2.625rem",
       lineHeight: 0.95,
       letterSpacing: "-0.03em",
       fontVariantNumeric: "tabular-nums",
@@ -1022,12 +1043,12 @@ export const homeStyles: Record<string, string> = {
     _phone: {
       minHeight: "148px",
       padding: "16px",
-      "& h3": { fontSize: "20px" },
-      "&.large h3": { fontSize: "26px" },
+      "& h3": { fontSize: "1.25rem" },
+      "&.large h3": { fontSize: "1.625rem" },
       "& .sum": { fontSize: "var(--arcus-fs-label)" },
       "& .ch-foot": { fontSize: "var(--arcus-fs-label)" },
       "& .ch-art": { height: "58px" },
-      "& .big-num": { fontSize: "38px" },
+      "& .big-num": { fontSize: "2.375rem" },
     },
     _compact: {
       padding: "16px",
@@ -1055,6 +1076,7 @@ export const homeStyles: Record<string, string> = {
       background: "var(--bar, var(--brass))",
       opacity: 0.75,
     },
+    _forcedColors: { "& i": { background: "CanvasText", opacity: 1 } },
   }),
   "light-dots": css({
     display: "flex",
@@ -1074,6 +1096,10 @@ export const homeStyles: Record<string, string> = {
       borderColor: "var(--brass)",
       boxShadow: "0 0 8px rgba(216, 166, 87, 0.45)",
     },
+    _forcedColors: {
+      "& i": { background: "CanvasText" },
+      "& i.on": { background: "Highlight" },
+    },
   }),
   "zone-strip": css({
     display: "flex",
@@ -1091,6 +1117,7 @@ export const homeStyles: Record<string, string> = {
       background:
         "linear-gradient(180deg, var(--coral), color-mix(in srgb, var(--coral) 30%, transparent))",
     },
+    _forcedColors: { "& i": { background: "CanvasText" } },
   }),
   "sec-dots": css({
     display: "flex",
@@ -1109,6 +1136,10 @@ export const homeStyles: Record<string, string> = {
       background: "var(--coral)",
       borderColor: "var(--coral)",
       boxShadow: "0 0 10px rgba(224, 120, 94, 0.45)",
+    },
+    _forcedColors: {
+      "& i": { background: "CanvasText" },
+      "& i.open": { background: "Highlight" },
     },
   }),
   "quick-row": css({
@@ -1132,12 +1163,14 @@ export const homeStyles: Record<string, string> = {
     touchAction: "manipulation",
     transition: "color 0.2s ease, background 0.2s ease, border-color 0.2s ease",
     "& .ico": { width: "16px", height: "16px", color: "var(--muted)" },
-    "&:hover": {
-      color: "var(--text)",
-      borderColor: "var(--line-strong)",
-      background: "var(--panel-2)",
+    _canHover: {
+      "&:hover": {
+        color: "var(--text)",
+        borderColor: "var(--line-strong)",
+        background: "var(--panel-2)",
+      },
+      "&:hover .ico": { color: "var(--accent)" },
     },
-    "&:hover .ico": { color: "var(--accent)" },
     "&.on": {
       color: "var(--accent-text)",
       borderColor: "color-mix(in srgb, var(--accent) 45%, transparent)",
@@ -1226,9 +1259,11 @@ export const homeStyles: Record<string, string> = {
     textTransform: "uppercase",
     color: "var(--text)",
     transition: "border-color .18s ease, color .18s ease",
-    "&:hover": {
-      borderColor: "var(--accent)",
-      color: "var(--accent-text)",
+    _canHover: {
+      "&:hover": {
+        borderColor: "var(--accent)",
+        color: "var(--accent-text)",
+      },
     },
     _compact: { height: "32px", padding: "0 14px" },
   }),
@@ -1281,7 +1316,7 @@ export const homeStyles: Record<string, string> = {
     overflow: "hidden",
     textOverflow: "ellipsis",
     transition: "color 0.2s ease, border-color 0.2s ease",
-    "&:hover": { borderColor: "var(--line-strong)" },
+    _canHover: { "&:hover": { borderColor: "var(--line-strong)" } },
     _phone: { minWidth: "96px", height: "40px", padding: "0 9px" },
   }),
   "range-presets": css({
@@ -1306,11 +1341,20 @@ export const homeStyles: Record<string, string> = {
     letterSpacing: "0.04em",
     whiteSpace: "nowrap",
     transition: "color 0.2s ease, background 0.2s ease, border-color 0.2s ease",
-    "&:hover": { color: "var(--text)", borderColor: "var(--line-strong)" },
+    _canHover: {
+      "&:hover": { color: "var(--text)", borderColor: "var(--line-strong)" },
+    },
     "&.active": {
       color: "var(--bg-0)",
       background: "var(--text)",
       borderColor: "var(--text)",
+    },
+    _forcedColors: {
+      "&.active": {
+        color: "Canvas",
+        background: "Highlight",
+        borderColor: "Highlight",
+      },
     },
     _phone: { height: "36px", padding: "0 9px" },
   }),
@@ -1349,7 +1393,6 @@ export const homeStyles: Record<string, string> = {
       background: "var(--panel)",
       color: "var(--text)",
       fontSize: "var(--arcus-fs-label)",
-      colorScheme: "dark",
     },
   }),
 };

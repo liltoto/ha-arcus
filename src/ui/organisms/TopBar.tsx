@@ -67,10 +67,10 @@ export const TopBar = ({ className }: TopBarProps = {}) => {
         </span>
         <span>
           <span className={c("brand-word")}>
-            {(config.title || "HJEM").toLocaleUpperCase()}
+            {(config.title || "HJEM").toUpperCase()}
           </span>
           <span className={c("brand-sub")}>
-            {(config.subtitle || "ARCUS").toLocaleUpperCase()}
+            {(config.subtitle || "ARCUS").toUpperCase()}
           </span>
         </span>
       </button>

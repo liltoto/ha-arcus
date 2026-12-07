@@ -3,7 +3,7 @@ import "../src/main";
 import { ARCUS_VERSION } from "../src/version";
 
 test("version is the Marketplace version", () => {
-  expect(ARCUS_VERSION).toBe("0.6.0");
+  expect(ARCUS_VERSION).toBe("0.7.0");
 });
 
 test("the bundle registers every Arcus custom element", () => {

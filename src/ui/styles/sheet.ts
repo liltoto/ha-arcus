@@ -78,14 +78,14 @@ export const sheetStyles: Record<string, string> = {
     margin: 0,
     paddingRight: "64px",
     fontFamily: "var(--serif)",
-    fontSize: "clamp(30px, 4cqw, 40px)",
+    fontSize: "clamp(1.875rem, 4cqw, 2.5rem)",
     fontWeight: 500,
     lineHeight: 0.95,
     letterSpacing: "-0.03em",
     overflowWrap: "break-word",
     hyphens: "auto",
     textWrap: "balance",
-    _phone: { fontSize: "32px" },
+    _phone: { fontSize: "2rem" },
   }),
   "sheet-sum": css({
     marginTop: "8px",
@@ -107,7 +107,9 @@ export const sheetStyles: Record<string, string> = {
     borderRadius: "99px",
     color: "var(--text-2)",
     background: "var(--panel)",
-    "&:hover": { color: "var(--text)", borderColor: "var(--line-strong)" },
+    _canHover: {
+      "&:hover": { color: "var(--text)", borderColor: "var(--line-strong)" },
+    },
     _phone: { top: "14px", right: "14px", width: "44px", height: "44px" },
   }),
   "sheet-scroll": css({
@@ -117,6 +119,7 @@ export const sheetStyles: Record<string, string> = {
     overscrollBehavior: "contain",
     scrollbarWidth: "thin",
     scrollbarColor: "var(--line-strong) transparent",
+    scrollbarGutter: "stable",
     padding:
       "8px var(--arcus-sheet-pad) calc(48px + env(safe-area-inset-bottom, 0px))",
     "&::-webkit-scrollbar": { width: "5px" },
@@ -183,9 +186,18 @@ export const sheetStyles: Record<string, string> = {
     _light: {
       "&.active": { color: "var(--paper)" },
     },
-    "&:hover:not(.active)": {
-      color: "var(--text-2)",
-      borderColor: "var(--line-strong)",
+    _forcedColors: {
+      "&.active": {
+        color: "Canvas",
+        background: "Highlight",
+        borderColor: "Highlight",
+      },
+    },
+    _canHover: {
+      "&:hover:not(.active)": {
+        color: "var(--text-2)",
+        borderColor: "var(--line-strong)",
+      },
     },
   }),
   block: css({
@@ -231,7 +243,7 @@ export const sheetStyles: Record<string, string> = {
     background: "var(--panel)",
     "& .v": {
       fontFamily: "var(--serif)",
-      fontSize: "clamp(22px, 2.6cqw, 28px)",
+      fontSize: "clamp(1.375rem, 2.6cqw, 1.75rem)",
       lineHeight: 1,
       letterSpacing: "-0.02em",
       fontVariantNumeric: "tabular-nums",
@@ -253,7 +265,7 @@ export const sheetStyles: Record<string, string> = {
   }),
   "big-read": css({
     fontFamily: "var(--serif)",
-    fontSize: "clamp(46px, 8cqw, 66px)",
+    fontSize: "clamp(2.875rem, 8cqw, 4.125rem)",
     lineHeight: 0.9,
     letterSpacing: "-0.04em",
     fontVariantNumeric: "tabular-nums",
@@ -376,6 +388,7 @@ export const sheetStyles: Record<string, string> = {
     transition: "opacity 0.12s ease",
     "&.show": { opacity: 1 },
     _motionReduce: { transition: "none" },
+    _forcedColors: { background: "CanvasText" },
   }),
   "chart-cap": css({
     display: "flex",

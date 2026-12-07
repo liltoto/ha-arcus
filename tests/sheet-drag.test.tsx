@@ -1,21 +1,22 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useRef } from "react";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { useSheetDrag } from "../src/ui/hooks/useSheetDrag";
 
 /**
- * The hook reads `matchMedia` on every pointerdown. Keep the default mobile
- * and flip `matches` for the desktop test.
+ * The hook reads the width of the closest `.app` container on every
+ * pointerdown. happy-dom reports 0 for `clientWidth`, which counts as the
+ * mobile layout; the desktop test widens the container explicitly.
  */
-const mediaQuery = { matches: false };
-
 const Harness = ({ onClose }: { onClose: () => void }) => {
   const ref = useRef<HTMLDivElement>(null);
   useSheetDrag(ref, onClose);
   return (
-    <div ref={ref} data-testid="sheet">
-      <div data-sheet-grab>grab</div>
-      <div data-testid="content">content</div>
+    <div className="app" data-testid="app">
+      <div ref={ref} data-testid="sheet">
+        <div data-sheet-grab>grab</div>
+        <div data-testid="content">content</div>
+      </div>
     </div>
   );
 };
@@ -29,6 +30,13 @@ const Detached = () => {
 
 const grab = (): HTMLElement => screen.getByText("grab");
 const sheet = (): HTMLElement => screen.getByTestId("sheet");
+const app = (): HTMLElement => screen.getByTestId("app");
+const setAppWidth = (width: number): void => {
+  Object.defineProperty(app(), "clientWidth", {
+    configurable: true,
+    value: width,
+  });
+};
 
 const down = (clientY: number, init: PointerEventInit = {}): void => {
   fireEvent.pointerDown(grab(), {
@@ -50,13 +58,6 @@ const up = (clientY: number, pointerType = "mouse"): void => {
 const cancel = (clientY: number, pointerType = "mouse"): void => {
   fireEvent.pointerCancel(window, { clientY, pointerType });
 };
-
-beforeEach(() => {
-  mediaQuery.matches = false;
-  vi.spyOn(window, "matchMedia").mockReturnValue(
-    mediaQuery as unknown as MediaQueryList,
-  );
-});
 
 describe("useSheetDrag", () => {
   test("a 120 px drag closes and resets the style", () => {
@@ -132,10 +133,10 @@ describe("useSheetDrag", () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
-  test("desktop widths ignore the drag", () => {
-    mediaQuery.matches = true;
+  test("desktop container widths ignore the drag", () => {
     const onClose = vi.fn();
     render(<Harness onClose={onClose} />);
+    setAppWidth(1000);
 
     down(100);
     move(220);
@@ -143,7 +144,6 @@ describe("useSheetDrag", () => {
 
     up(220);
     expect(onClose).not.toHaveBeenCalled();
-    expect(window.matchMedia).toHaveBeenCalledWith("(min-width: 900px)");
   });
 
   test("touch pointers drag the sheet", () => {

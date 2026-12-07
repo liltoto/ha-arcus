@@ -165,6 +165,7 @@ export class ArcusCard extends HTMLElement {
     this._config = normalizeConfig({});
     this._configSignature = configSignature(this._config);
     this._language = resolveLanguage(undefined, this._config);
+    this.setAttribute("lang", this._language);
     this._t = createTranslator(this._language);
     this._history = new HistoryCache(
       {
@@ -179,9 +180,9 @@ export class ArcusCard extends HTMLElement {
       },
       () => this._now(),
     );
-    this.updateComplete = new Promise<void>((resolve) => {
-      this._resolveUpdate = resolve;
-    });
+    const { promise, resolve } = Promise.withResolvers<void>();
+    this.updateComplete = promise;
+    this._resolveUpdate = resolve;
   }
 
   setConfig(config: unknown): void {
@@ -317,6 +318,7 @@ export class ArcusCard extends HTMLElement {
    */
   private _updateLanguage(hass: ArcusHass | null): void {
     const next = resolveLanguage(hass?.language, this._config);
+    if (this.getAttribute("lang") !== next) this.setAttribute("lang", next);
     if (next === this._language) return;
     this._language = next;
     this._t = createTranslator(next);
@@ -621,12 +623,12 @@ export class ArcusCard extends HTMLElement {
     }).format(now);
     bindings.heroDate = `${weekday
       .charAt(0)
-      .toLocaleUpperCase()}${weekday.slice(1)} · ${
+      .toUpperCase()}${weekday.slice(1)} · ${
       language === "da" ? "kl." : "at"
     } ${formatTime(now, language)}`;
     bindings.eyebrow = next
       ? this._t("hero.nextPrayer", {
-          name: next.name.toLocaleUpperCase(),
+          name: next.name.toUpperCase(),
           time: formatTime(next.time, language),
         })
       : this._t("hero.eyebrow");
@@ -826,7 +828,7 @@ export class ArcusCard extends HTMLElement {
         value,
         this._language,
       )} kr</b> <span class="sep"></span> ${escapeHtml(
-        this._t("solar.legendSolar").toLocaleLowerCase(),
+        this._t("solar.legendSolar").toLowerCase(),
       )} ${formatNumber(solar, 0, this._language)} W`;
       readout.classList.add("show");
     }

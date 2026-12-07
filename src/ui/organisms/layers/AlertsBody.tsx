@@ -15,7 +15,7 @@ export const AlertsBody = (_props: LayerBodyProps) => {
   const t = useTranslator();
   const actions = useActions();
 
-  const alerts = [...(model.alerts ?? [])].sort((a, b) => b.sev - a.sev);
+  const alerts = (model.alerts ?? []).toSorted((a, b) => b.sev - a.sev);
   const summary = alerts.length
     ? t("alerts.summaryCount", { count: alerts.length })
     : t("alerts.summaryCalm");

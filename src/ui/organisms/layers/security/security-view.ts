@@ -264,7 +264,7 @@ const batteriesFor = (
   batteries: SecurityBatteryModel[];
   lowBattery: number;
 } => {
-  const batteries = [...(security.batteries ?? [])].sort(
+  const batteries = (security.batteries ?? []).toSorted(
     (a, b) => (a.level ?? 101) - (b.level ?? 101),
   );
   const lowBattery = batteries.filter(

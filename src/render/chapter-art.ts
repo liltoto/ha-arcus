@@ -152,14 +152,14 @@ const solar = ({ model, t, language }: ResolvedContext): string => {
       })
     : "";
   return `<svg viewBox="0 0 220 110" preserveAspectRatio="none" ${graph}><path d="${area}" fill="url(#solarFill)" opacity=".55" stroke="none"/><path d="${line}" fill="none" stroke="var(--amber)" stroke-width="1.2" vector-effect="non-scaling-stroke"/><text x="4" y="96" fill="var(--muted)" font-size="7">${escapeHtml(
-    t("solar.battery").toLocaleUpperCase(),
+    t("solar.battery").toUpperCase(),
   )} ${formatNumber(soc, 0, language)} %</text></svg>`;
 };
 
 const water = ({ model, t, language }: ResolvedContext): string => {
   const salt = clamp(model.water?.salt ?? 0, 0, 100);
   return `<svg viewBox="0 0 220 52" preserveAspectRatio="none"><rect x="0" y="38" width="220" height="2" fill="var(--line)"/><rect x="0" y="36" width="${(salt / 100) * 220}" height="6" rx="3" fill="var(--sky)" opacity=".8"/><text x="4" y="24" fill="var(--muted)" font-size="8">${escapeHtml(
-    t("water.salt").toLocaleUpperCase(),
+    t("water.salt").toUpperCase(),
   )} ${formatNumber(salt, 0, language)} %</text></svg>`;
 };
 

@@ -255,7 +255,7 @@ const SystemRow = ({ icon, label, value }: SystemRowProps) => {
       <div className={c("row-main")}>
         <div className={c("row-name")}>{label}</div>
       </div>
-      <span className={c("row-val")} style={{ fontSize: 12 }}>
+      <span className={c("row-val")} style={{ fontSize: "0.75rem" }}>
         {value || "–"}
       </span>
     </div>

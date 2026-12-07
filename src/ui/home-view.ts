@@ -111,7 +111,7 @@ export const systemCardView = (
   const step = numberFromState(card.step?.state);
   const sub =
     card.id === "ventilation"
-      ? `${t("ventilation.fanStep").toLocaleLowerCase()} ${
+      ? `${t("ventilation.fanStep").toLowerCase()} ${
           step ?? "–"
         } · ${humidity === null ? "–" : `${Math.round(humidity)} %`}`
       : humidity === null

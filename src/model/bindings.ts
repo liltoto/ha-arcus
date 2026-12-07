@@ -40,12 +40,12 @@ const escapeHtml = (value: string): string => {
 };
 
 const lower = (value: string): string => {
-  return value.toLocaleLowerCase();
+  return value.toLowerCase();
 };
 
 const capitalizeFirst = (value: string): string => {
   if (!value) return value;
-  return `${value[0].toLocaleUpperCase()}${value.slice(1)}`;
+  return `${value[0].toUpperCase()}${value.slice(1)}`;
 };
 
 const refNumber = (ref: EntityRef | null | undefined): number | null => {
@@ -447,7 +447,7 @@ export const buildBindings = (
     indoor: formatNumber(indoor, 1, language),
     indoorSub: t("hero.indoorSub"),
     price: formatPrice(model.price?.now, language),
-    priceSub: `${priceUnit} · ${t("common.now").toLocaleLowerCase()}`,
+    priceSub: `${priceUnit} · ${t("common.now").toLowerCase()}`,
     battery: formatNumber(batterySoc, 0, language),
     batterySub:
       batterySoc === null

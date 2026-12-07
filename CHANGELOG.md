@@ -2,6 +2,34 @@
 
 All notable changes to Arcus are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.7.0 - 2026-12-07
+
+Modern web platform and accessibility pass.
+
+### Added
+
+- Forced Colors Mode support: the palette falls back to system colors, and state indicators (toggles, dots, bars, active tabs) stay visible in Windows High Contrast.
+- Hover affordances are limited to hover-capable devices, so touch screens no longer keep a tapped `:hover` state.
+- The sheet drag handle captures the pointer, and dragging follows the card's container width instead of the browser viewport, so a narrow card stays draggable on a wide screen.
+- `content-visibility: auto` on off-screen room and chapter cards.
+
+### Changed
+
+- Typography is rem-based (design tokens, the six `--arcus-fs-*` roles, display sizes and inline overrides), so the card follows the browser's font-size preference.
+- The sheet title is an `<h1>`. The sheet stays a custom card-scoped dialog, documented in `SheetFrame.tsx`: a native modal `::backdrop` would cover the whole viewport.
+- `font-size-adjust: from-font` stabilizes the fallback font while the embedded webfonts load.
+- `toSorted()`, `Promise.withResolvers()` and `structuredClone()` replace their manual equivalents; the TypeScript lib is now `ES2024`.
+
+### Fixed
+
+- The card declares its `lang`, and case conversions no longer depend on the browser locale (Turkish dotted I).
+- The history date input follows the active light/dark theme instead of always rendering dark.
+- Scroll areas reserve a stable scrollbar gutter, and the home view offsets anchor scrolling by the sticky topbar.
+
+### Verified
+
+- 556 tests, coverage, typecheck, lint, Fallow gates, build, size budget (403.8 KB gzip), and Storybook.
+
 ## 0.6.0 - 2026-11-17
 
 History navigation across the card.

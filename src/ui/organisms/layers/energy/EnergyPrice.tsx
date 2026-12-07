@@ -61,7 +61,7 @@ export const EnergyPrice = ({
           </div>
           <div className={c("mini-stat")}>
             <div className={c("k")}>{t("energy.tomorrow")}</div>
-            <div className={c("v")} style={{ fontSize: 18 }}>
+            <div className={c("v")} style={{ fontSize: "1.125rem" }}>
               {view.tomorrow
                 ? t("energy.tomorrowPublished")
                 : t("energy.tomorrowNotYet")}

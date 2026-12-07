@@ -16,7 +16,7 @@ export const WaterToday = ({ view, t }: WaterTodayProps) => {
     <div className={c("block")}>
       <div className={c("big-read")}>
         {fmt(day, 1)}
-        <small>L {t("common.today").toLocaleLowerCase()}</small>
+        <small>L {t("common.today").toLowerCase()}</small>
       </div>
       <div className={c("block-note")}>
         {month !== null || total !== null
