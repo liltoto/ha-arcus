@@ -53,6 +53,12 @@ const useRetainedRoute = (route: ArcusRoute): ArcusRoute | null => {
 /**
  * Owns the sheet frame behavior: open state, focus trap, Escape, scrim,
  * drag-to-dismiss, and scroll reset. The body comes from `SheetPage`.
+ *
+ * Deliberately not a native `<dialog>` opened with `showModal()`: the scrim is
+ * confined to the card, while a modal dialog's `::backdrop` covers the whole
+ * viewport. The frame already provides the platform's modal semantics
+ * (`role="dialog"`, `aria-modal`, `inert`, focus containment, Escape, focus
+ * return), so the tradeoff only loses the mobile back-gesture dismissal.
  */
 export const SheetFrame = () => {
   const route = useRoute();

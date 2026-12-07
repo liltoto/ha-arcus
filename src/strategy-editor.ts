@@ -32,6 +32,7 @@ export class ArcusStrategyEditor extends HTMLElement {
 
   constructor() {
     super();
+    this.setAttribute("lang", "en");
     this.attachShadow({ mode: "open" });
     this.shadowRoot?.addEventListener("keydown", this.onKeyDown);
     this.render();

@@ -181,7 +181,7 @@ const mergeRows = (
 ): HistoryRow[] => {
   if (!next.length) return previous;
   if (!previous.length) {
-    return next.slice().sort((a, b) => rowTimestamp(a) - rowTimestamp(b));
+    return next.toSorted((a, b) => rowTimestamp(a) - rowTimestamp(b));
   }
   const byTime = new Map<number, HistoryRow>();
   const unknown = new Map<string, HistoryRow>();

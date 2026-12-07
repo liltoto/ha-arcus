@@ -654,8 +654,10 @@ export const EDITOR_STYLES = `
     font-weight: 600;
     user-select: none;
   }
-  details > summary:hover {
-    background: var(--secondary-background-color, rgba(127, 127, 127, 0.06));
+  @media (hover: hover) {
+    details > summary:hover {
+      background: var(--secondary-background-color, rgba(127, 127, 127, 0.06));
+    }
   }
   details > .details-body {
     display: grid;
@@ -944,6 +946,7 @@ export class ArcusConfigEditor extends HTMLElement {
 
   constructor() {
     super();
+    this.setAttribute("lang", "en");
     this.attachShadow({ mode: "open" });
     this.shadowRoot?.addEventListener("keydown", this.onKeyDown);
     this.render();

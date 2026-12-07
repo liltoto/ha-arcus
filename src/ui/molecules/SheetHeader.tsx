@@ -21,7 +21,7 @@ export const SheetHeader = ({
   return (
     <div className={c("sheet-head")}>
       <div className={c("sheet-kicker")}>{kicker}</div>
-      <h2 className={c("sheet-title")}>{title}</h2>
+      <h1 className={c("sheet-title")}>{title}</h1>
       <div className={c("sheet-sum")}>{sum}</div>
       <IconButton
         icon="close"

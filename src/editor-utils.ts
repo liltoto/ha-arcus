@@ -7,8 +7,8 @@ export const isRecord = (value: unknown): value is ConfigRecord => {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 };
 
-/** Deep copy through JSON; `undefined` is preserved as-is. */
+/** Deep copy through the structured clone algorithm; `undefined` is preserved as-is. */
 export const clone = <T>(value: T): T => {
   if (value === undefined) return value;
-  return JSON.parse(JSON.stringify(value)) as T;
+  return structuredClone(value);
 };

@@ -132,7 +132,7 @@ export const EconomyBody = (_props: LayerBodyProps) => {
             <small>{t("economy.price")}</small>
           </div>
           <div className={c("block-note")}>
-            {signed(change)} % {t("common.today").toLocaleLowerCase()}
+            {signed(change)} % {t("common.today").toLowerCase()}
           </div>
         </div>
         <div className={c("readings")}>

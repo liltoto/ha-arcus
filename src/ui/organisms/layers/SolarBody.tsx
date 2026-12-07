@@ -1151,7 +1151,7 @@ const SolarPayback = ({ ctx }: { ctx: SolarContext }) => {
       </div>
       <div className={c("block")}>
         <div className={c("block-label")}>{t("solar.paybackWhen")}</div>
-        <div className={c("big-read")} style={{ fontSize: 40 }}>
+        <div className={c("big-read")} style={{ fontSize: "2.5rem" }}>
           {dateLabel}
         </div>
         <div className={c("block-note")}>
@@ -1245,7 +1245,7 @@ const SolarPayback = ({ ctx }: { ctx: SolarContext }) => {
           <span className={c("row-main")}>
             <div className={c("row-name")}>{t("solar.installed")}</div>
           </span>
-          <span className={c("row-val")} style={{ fontSize: 13 }}>
+          <span className={c("row-val")} style={{ fontSize: "0.8125rem" }}>
             {installedAtValue(solar, hass, config, language)}
           </span>
         </div>

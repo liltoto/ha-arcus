@@ -31,7 +31,7 @@ export const MiscTile = ({
       <div className={c("k")}>
         <Icon name={icon} />
       </div>
-      <div className={c("v")} style={{ fontSize: 17, marginTop: 8 }}>
+      <div className={c("v")} style={{ fontSize: "1.0625rem", marginTop: 8 }}>
         {title}
       </div>
       <div className={c("row-sub")}>{sub}</div>

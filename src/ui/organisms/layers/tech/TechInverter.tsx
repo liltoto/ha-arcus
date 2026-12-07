@@ -26,7 +26,7 @@ export const TechInverter = ({ tech, fmt, t, language }: TechInverterProps) => {
           name={t("tech.uptime")}
           icon="clock"
           trailing={
-            <span className={c("row-val")} style={{ fontSize: 13 }}>
+            <span className={c("row-val")} style={{ fontSize: "0.8125rem" }}>
               {uptimeHours(tech.uptime)}
               <small>{hoursUnit(language)}</small>
             </span>
@@ -48,7 +48,7 @@ export const TechInverter = ({ tech, fmt, t, language }: TechInverterProps) => {
           name={t("tech.model")}
           icon="info"
           trailing={
-            <span className={c("row-val")} style={{ fontSize: 11 }}>
+            <span className={c("row-val")} style={{ fontSize: "0.6875rem" }}>
               {tech.inverterModel || "–"}
             </span>
           }
@@ -57,7 +57,7 @@ export const TechInverter = ({ tech, fmt, t, language }: TechInverterProps) => {
           name={t("tech.datalogger")}
           icon="info"
           trailing={
-            <span className={c("row-val")} style={{ fontSize: 11 }}>
+            <span className={c("row-val")} style={{ fontSize: "0.6875rem" }}>
               {tech.dataloggerVersion || "–"}
             </span>
           }
