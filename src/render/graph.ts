@@ -371,119 +371,18 @@ interface TipElements {
   cursor: HTMLElement;
 }
 
-interface PlotPoint {
-  x: number;
-  y: number;
-}
-
-interface PlotGeometry {
-  rect: DOMRect;
-  width: number;
-  height: number;
-}
-
-/** Hover tolerance around a drawn line, in CSS pixels. */
-const HOVER_DISTANCE = 16;
-
 /**
- * The rendered plot box and viewBox of a chart's SVG. Charts stretch their
- * SVG (`preserveAspectRatio="none"`), so a viewBox coordinate maps linearly
- * onto the element's client rect.
+ * Whether the hovered index sits on a segment that is actually drawn: it must
+ * have a value and a drawn neighbour. An isolated sample has no line either.
  */
-const plotGeometry = (chart: HTMLElement): PlotGeometry | null => {
-  const svg = chart.querySelector("svg");
-  if (!svg || svg.getAttribute("preserveAspectRatio") !== "none") return null;
-  const box = (svg.getAttribute("viewBox") ?? "").split(/[\s,]+/).map(Number);
-  if (box.length !== 4 || !(box[2] > 0) || !(box[3] > 0)) return null;
-  const rect = svg.getBoundingClientRect();
-  if (!rect.width || !rect.height) return null;
-  return { rect, width: box[2], height: box[3] };
-};
-
-const pathCache = new WeakMap<
-  Element,
-  { d: string; lines: Array<Array<PlotPoint>> }
->();
-
-/** Split a path's `d` into polylines, one per `M` subpath. */
-const parsePath = (d: string): Array<Array<PlotPoint>> => {
-  const lines: Array<Array<PlotPoint>> = [];
-  let current: Array<PlotPoint> | null = null;
-  for (const match of d.matchAll(
-    /([ML])(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,
-  )) {
-    const point = { x: Number(match[2]), y: Number(match[3]) };
-    if (match[1] === "M") {
-      current = [point];
-      lines.push(current);
-    } else {
-      current?.push(point);
-    }
-  }
-  return lines;
-};
-
-const drawnLines = (chart: HTMLElement): Array<Array<PlotPoint>> => {
-  const lines: Array<Array<PlotPoint>> = [];
-  for (const path of chart.querySelectorAll("path[data-chart-line]")) {
-    const d = path.getAttribute("d") ?? "";
-    let cached = pathCache.get(path);
-    if (!cached || cached.d !== d) {
-      cached = { d, lines: parsePath(d) };
-      pathCache.set(path, cached);
-    }
-    lines.push(...cached.lines);
-  }
-  return lines;
-};
-
-const segmentDistance = (
-  x: number,
-  y: number,
-  a: PlotPoint,
-  b: PlotPoint,
-): number => {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const length = dx * dx + dy * dy;
-  const t = length
-    ? Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / length))
-    : 0;
-  return Math.hypot(x - (a.x + t * dx), y - (a.y + t * dy));
-};
-
-/**
- * Whether the pointer is close to a line that was actually drawn. Returns
- * `null` when the chart exposes no drawable geometry, so callers keep the
- * legacy nearest-point behavior instead of hiding every readout.
- */
-const nearDrawnLine = (
-  chart: HTMLElement,
-  clientX: number,
-  clientY: number,
-): boolean | null => {
-  const geometry = plotGeometry(chart);
-  if (!geometry) return null;
-  const lines = drawnLines(chart);
-  if (!lines.length) return null;
-
-  const toClient = (point: PlotPoint): PlotPoint => ({
-    x: geometry.rect.left + (point.x / geometry.width) * geometry.rect.width,
-    y: geometry.rect.top + (point.y / geometry.height) * geometry.rect.height,
-  });
-
-  for (const line of lines) {
-    for (let i = 1; i < line.length; i++) {
-      const distance = segmentDistance(
-        clientX,
-        clientY,
-        toClient(line[i - 1]),
-        toClient(line[i]),
-      );
-      if (distance <= HOVER_DISTANCE) return true;
-    }
-  }
-  return false;
+const onDrawnSegment = (
+  values: Array<number | null>,
+  index: number,
+  mode: GraphMode,
+): boolean => {
+  if (values[index] == null) return false;
+  if (mode === "bars" || values.length === 1) return true;
+  return values[index - 1] != null || values[index + 1] != null;
 };
 
 const tipElements = (root: ShadowRoot): TipElements | null => {
@@ -693,11 +592,7 @@ export const mountGraphTips = (
     }, 2500);
   };
 
-  const showAt = (
-    chart: HTMLElement,
-    clientX: number,
-    clientY: number,
-  ): boolean => {
+  const showAt = (chart: HTMLElement, clientX: number): boolean => {
     const graph = parseGraph(chart);
     if (!graph) return false;
     const rect = chart.getBoundingClientRect();
@@ -752,26 +647,19 @@ export const mountGraphTips = (
           : plot.width / 2);
     }
 
-    // Do not report a point with no value: empty history buckets and
-    // isolated samples have no drawn line to point at.
+    // Do not report a point with no drawn line: empty history buckets and
+    // isolated samples would otherwise show a value from a neighbour.
     const mode: GraphMode = graph.mode === "bars" ? "bars" : "line";
-    const hasValue = graph.series.some(
-      (entry) =>
-        entry.values[indexAt(fraction, entry.values.length, mode)] != null,
+    const hoverable = graph.series.some((entry) =>
+      onDrawnSegment(
+        entry.values,
+        indexAt(fraction, entry.values.length, mode),
+        mode,
+      ),
     );
-    if (!hasValue) {
+    if (!hoverable) {
       hideNow();
       return false;
-    }
-
-    // And do not report a value when the pointer is nowhere near a segment
-    // that was actually drawn (a gap, or far above/below the line).
-    if (graph.mode !== "bars") {
-      const near = nearDrawnLine(chart, clientX, clientY);
-      if (near === false) {
-        hideNow();
-        return false;
-      }
     }
 
     fillTip(elements.tip, graph, index, fraction, timestamp, language());
@@ -797,7 +685,7 @@ export const mountGraphTips = (
   const onMove = (event: Event): void => {
     const pointer = event as PointerEvent;
     if (pointer.pointerType && pointer.pointerType !== "mouse") {
-      if (touchChart) showAt(touchChart, pointer.clientX, pointer.clientY);
+      if (touchChart) showAt(touchChart, pointer.clientX);
       return;
     }
     const target = event.target as Element | null;
@@ -806,7 +694,7 @@ export const mountGraphTips = (
       hideNow();
       return;
     }
-    showAt(chart, pointer.clientX, pointer.clientY);
+    showAt(chart, pointer.clientX);
   };
 
   const onPointerDown = (event: Event): void => {
@@ -823,8 +711,7 @@ export const mountGraphTips = (
       }
       touchChart = chart;
       suppressClick = true;
-      if (showAt(chart, pointer.clientX, pointer.clientY))
-        event.preventDefault();
+      if (showAt(chart, pointer.clientX)) event.preventDefault();
       return;
     }
 

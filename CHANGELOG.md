@@ -2,6 +2,18 @@
 
 All notable changes to Arcus are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.7.3 - 2026-12-07
+
+Chart hover refinement.
+
+### Changed
+
+- The hover readout now requires only that the hovered bucket sits on a drawn line segment. The vertical proximity band from 0.7.2 was too strict for the shared multi-series charts and could hide the readout in the middle of a chart, so it was removed; the x position is still measured against the SVG and empty or isolated buckets still show nothing.
+
+### Verified
+
+- 560 tests, typecheck, lint, build, size budget, Storybook, and the refreshed visual baselines.
+
 ## 0.7.2 - 2026-12-07
 
 Spacing and chart hover fixes.
