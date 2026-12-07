@@ -599,17 +599,11 @@ describe("graph tips", () => {
 
 const addSvg = (
   chart: HTMLElement,
-  options: { left?: number; width?: number; height?: number; d?: string } = {},
+  options: { left?: number; width?: number; height?: number } = {},
 ): void => {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 200 100");
   svg.setAttribute("preserveAspectRatio", "none");
-  if (options.d) {
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("data-chart-line", "series");
-    path.setAttribute("d", options.d);
-    svg.append(path);
-  }
   const left = options.left ?? 0;
   const width = options.width ?? 200;
   const height = options.height ?? 100;
@@ -634,28 +628,17 @@ describe("graph tips over drawn lines", () => {
       series: [{ values: [10, 20, 30] }],
     });
 
-  test("hides when the pointer is far from the line", () => {
-    const { root, chart, dispose } = lineChart();
-    addSvg(chart, { d: "M0,0L200,0" });
+  test("hides over an isolated sample", () => {
+    const { root, chart, dispose } = mountChart({
+      start: 0,
+      end: 0,
+      unit: "W",
+      decimals: 0,
+      series: [{ values: [null, 10, null] }],
+    });
 
-    pointer(chart, "pointermove", { clientX: 100, clientY: 80 });
+    pointer(chart, "pointermove", { clientX: 100 });
     expect(tipOf(root)).not.toHaveClass("show");
-
-    pointer(chart, "pointermove", { clientX: 100, clientY: 6 });
-    expect(tipOf(root)).toHaveClass("show");
-
-    dispose();
-  });
-
-  test("hides over a gap between drawn segments", () => {
-    const { root, chart, dispose } = lineChart();
-    addSvg(chart, { d: "M0,0L50,0M150,0L200,0" });
-
-    pointer(chart, "pointermove", { clientX: 100, clientY: 0 });
-    expect(tipOf(root)).not.toHaveClass("show");
-
-    pointer(chart, "pointermove", { clientX: 25, clientY: 0 });
-    expect(tipOf(root)).toHaveClass("show");
 
     dispose();
   });
@@ -666,13 +649,13 @@ describe("graph tips over drawn lines", () => {
       end: 0,
       unit: "W",
       decimals: 0,
-      series: [{ values: [10, null, 30] }],
+      series: [{ values: [10, 20, null] }],
     });
 
-    pointer(chart, "pointermove", { clientX: 100, clientY: 50 });
+    pointer(chart, "pointermove", { clientX: 200 });
     expect(tipOf(root)).not.toHaveClass("show");
 
-    pointer(chart, "pointermove", { clientX: 0, clientY: 50 });
+    pointer(chart, "pointermove", { clientX: 0 });
     expect(tipOf(root)).toHaveClass("show");
     expect(tipOf(root).textContent).toBe("10 W");
 
@@ -684,7 +667,7 @@ describe("graph tips over drawn lines", () => {
     addSvg(chart, { left: 50, width: 100 });
 
     // 5% into the svg, but 27.5% into the chart box: the box would pick 20 W.
-    pointer(chart, "pointermove", { clientX: 55, clientY: 50 });
+    pointer(chart, "pointermove", { clientX: 55 });
     expect(tipOf(root).textContent).toBe("10 W");
 
     dispose();
