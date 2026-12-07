@@ -946,7 +946,6 @@ export class ArcusConfigEditor extends HTMLElement {
 
   constructor() {
     super();
-    this.setAttribute("lang", "en");
     this.attachShadow({ mode: "open" });
     this.shadowRoot?.addEventListener("keydown", this.onKeyDown);
     this.render();
@@ -1083,7 +1082,7 @@ export class ArcusConfigEditor extends HTMLElement {
     const view = captureViewState(root);
 
     root.innerHTML = `<style>${EDITOR_STYLES}</style>
-      <div class="wrap">
+      <div class="wrap" lang="en">
         <div>
           <h2>Arcus card</h2>
           <p class="hint">Choose the look of the dashboard and connect the entities Arcus should use. Everything is optional; discovery fills the gaps.</p>

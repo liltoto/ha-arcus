@@ -165,7 +165,6 @@ export class ArcusCard extends HTMLElement {
     this._config = normalizeConfig({});
     this._configSignature = configSignature(this._config);
     this._language = resolveLanguage(undefined, this._config);
-    this.setAttribute("lang", this._language);
     this._t = createTranslator(this._language);
     this._history = new HistoryCache(
       {

@@ -2,6 +2,15 @@
 
 All notable changes to Arcus are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.7.1 - 2026-12-07
+
+Hotfix for 0.7.0 failing to load in Home Assistant.
+
+### Fixed
+
+- The card and editor constructors no longer set attributes on their own element. Home Assistant creates cards with `document.createElement()`, and the custom-elements contract throws `NotSupportedError` when a constructor adds attributes, so `arcus-card` never upgraded and the card stayed invisible. `lang` is now set after construction on the card, and on the editor's shadow-DOM wrapper for the editors.
+- Added a smoke test that creates each custom element the way Home Assistant does and asserts that no attributes exist right after construction, since happy-dom does not enforce the constructor rule itself.
+
 ## 0.7.0 - 2026-12-07
 
 Modern web platform and accessibility pass.
