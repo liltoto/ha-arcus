@@ -3,7 +3,7 @@ import "../src/main";
 import { ARCUS_VERSION } from "../src/version";
 
 test("version is the Marketplace version", () => {
-  expect(ARCUS_VERSION).toBe("0.7.1");
+  expect(ARCUS_VERSION).toBe("0.7.2");
 });
 
 test("custom elements can be created the way Home Assistant creates them", () => {

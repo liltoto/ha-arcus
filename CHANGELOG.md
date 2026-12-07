@@ -2,6 +2,20 @@
 
 All notable changes to Arcus are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.7.2 - 2026-12-07
+
+Spacing and chart hover fixes.
+
+### Fixed
+
+- Adjacent sheet sections share one vertical rhythm: a readings grid or mini-grid that follows a block gets 14px, and stacked readings/mini-grids get 10px. The ad-hoc inline margins in the solar sheets were removed.
+- Chart hover readouts only appear when the pointer is near a line that was actually drawn. Empty history buckets, gaps between segments, and empty space above or below the line no longer report a value.
+- Hover x is measured against the chart's SVG instead of the padded chart box, so the reported point matches the drawn line.
+
+### Verified
+
+- 561 tests, coverage, typecheck, lint, Fallow gates, build, size budget, and Storybook.
+
 ## 0.7.1 - 2026-12-07
 
 Hotfix for 0.7.0 failing to load in Home Assistant.

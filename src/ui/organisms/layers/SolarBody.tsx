@@ -797,7 +797,7 @@ const SolarBattery = ({ ctx }: { ctx: SolarContext }) => {
           unit={tempUnit}
         />
       </div>
-      <div className={c("readings")} style={{ marginTop: 10 }}>
+      <div className={c("readings")}>
         <Readout
           label={t("solar.charge")}
           value={fmt(solar.batteryCharge, 1, language)}
@@ -955,7 +955,7 @@ const SolarForecast = ({ ctx }: { ctx: SolarContext }) => {
           unit={t("energy.kwh")}
         />
       </div>
-      <div className={c("mini-grid")} style={{ marginTop: 10 }}>
+      <div className={c("mini-grid")}>
         <MiniStat
           label={t("solar.actualToday")}
           value={fmt(solar.today, 1, language)}
@@ -1135,7 +1135,7 @@ const SolarPayback = ({ ctx }: { ctx: SolarContext }) => {
           unit={currency}
         />
       </div>
-      <div className={c("mini-grid")} style={{ marginTop: 10 }}>
+      <div className={c("mini-grid")}>
         <MiniStat
           label={t("sheet.titleSolar")}
           value={fmt(solar.savingsSolar, 0, language)}

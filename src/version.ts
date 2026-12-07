@@ -1,1 +1,1 @@
-export const ARCUS_VERSION = "0.7.1";
+export const ARCUS_VERSION = "0.7.2";

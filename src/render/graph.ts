@@ -371,6 +371,121 @@ interface TipElements {
   cursor: HTMLElement;
 }
 
+interface PlotPoint {
+  x: number;
+  y: number;
+}
+
+interface PlotGeometry {
+  rect: DOMRect;
+  width: number;
+  height: number;
+}
+
+/** Hover tolerance around a drawn line, in CSS pixels. */
+const HOVER_DISTANCE = 16;
+
+/**
+ * The rendered plot box and viewBox of a chart's SVG. Charts stretch their
+ * SVG (`preserveAspectRatio="none"`), so a viewBox coordinate maps linearly
+ * onto the element's client rect.
+ */
+const plotGeometry = (chart: HTMLElement): PlotGeometry | null => {
+  const svg = chart.querySelector("svg");
+  if (!svg || svg.getAttribute("preserveAspectRatio") !== "none") return null;
+  const box = (svg.getAttribute("viewBox") ?? "").split(/[\s,]+/).map(Number);
+  if (box.length !== 4 || !(box[2] > 0) || !(box[3] > 0)) return null;
+  const rect = svg.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  return { rect, width: box[2], height: box[3] };
+};
+
+const pathCache = new WeakMap<
+  Element,
+  { d: string; lines: Array<Array<PlotPoint>> }
+>();
+
+/** Split a path's `d` into polylines, one per `M` subpath. */
+const parsePath = (d: string): Array<Array<PlotPoint>> => {
+  const lines: Array<Array<PlotPoint>> = [];
+  let current: Array<PlotPoint> | null = null;
+  for (const match of d.matchAll(
+    /([ML])(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,
+  )) {
+    const point = { x: Number(match[2]), y: Number(match[3]) };
+    if (match[1] === "M") {
+      current = [point];
+      lines.push(current);
+    } else {
+      current?.push(point);
+    }
+  }
+  return lines;
+};
+
+const drawnLines = (chart: HTMLElement): Array<Array<PlotPoint>> => {
+  const lines: Array<Array<PlotPoint>> = [];
+  for (const path of chart.querySelectorAll("path[data-chart-line]")) {
+    const d = path.getAttribute("d") ?? "";
+    let cached = pathCache.get(path);
+    if (!cached || cached.d !== d) {
+      cached = { d, lines: parsePath(d) };
+      pathCache.set(path, cached);
+    }
+    lines.push(...cached.lines);
+  }
+  return lines;
+};
+
+const segmentDistance = (
+  x: number,
+  y: number,
+  a: PlotPoint,
+  b: PlotPoint,
+): number => {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const length = dx * dx + dy * dy;
+  const t = length
+    ? Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / length))
+    : 0;
+  return Math.hypot(x - (a.x + t * dx), y - (a.y + t * dy));
+};
+
+/**
+ * Whether the pointer is close to a line that was actually drawn. Returns
+ * `null` when the chart exposes no drawable geometry, so callers keep the
+ * legacy nearest-point behavior instead of hiding every readout.
+ */
+const nearDrawnLine = (
+  chart: HTMLElement,
+  clientX: number,
+  clientY: number,
+): boolean | null => {
+  const geometry = plotGeometry(chart);
+  if (!geometry) return null;
+  const lines = drawnLines(chart);
+  if (!lines.length) return null;
+
+  const toClient = (point: PlotPoint): PlotPoint => ({
+    x: geometry.rect.left + (point.x / geometry.width) * geometry.rect.width,
+    y: geometry.rect.top + (point.y / geometry.height) * geometry.rect.height,
+  });
+
+  for (const line of lines) {
+    for (let i = 1; i < line.length; i++) {
+      const distance = segmentDistance(
+        clientX,
+        clientY,
+        toClient(line[i - 1]),
+        toClient(line[i]),
+      );
+      if (distance <= HOVER_DISTANCE) return true;
+    }
+  }
+  return false;
+};
+
 const tipElements = (root: ShadowRoot): TipElements | null => {
   let tip = root.querySelector<HTMLElement>("[data-graph-tip]");
   let cursor = root.querySelector<HTMLElement>("[data-graph-cursor]");
@@ -578,7 +693,11 @@ export const mountGraphTips = (
     }, 2500);
   };
 
-  const showAt = (chart: HTMLElement, clientX: number): boolean => {
+  const showAt = (
+    chart: HTMLElement,
+    clientX: number,
+    clientY: number,
+  ): boolean => {
     const graph = parseGraph(chart);
     if (!graph) return false;
     const rect = chart.getBoundingClientRect();
@@ -588,9 +707,13 @@ export const mountGraphTips = (
     if (!elements) return false;
     clearHide();
 
+    // The SVG is inset by the chart box padding; measure against it so the
+    // hovered index matches the drawn line.
+    const svgRect = chart.querySelector("svg")?.getBoundingClientRect();
+    const plot = svgRect && svgRect.width > 0 ? svgRect : rect;
     const fraction = Math.min(
       1,
-      Math.max(0, (clientX - rect.left) / rect.width),
+      Math.max(0, (clientX - plot.left) / plot.width),
     );
     const primary = graph.series[0];
     let index: number;
@@ -609,12 +732,12 @@ export const mountGraphTips = (
       }
       index = nearest;
       timestamp = points[nearest].t;
-      x = rect.left + ((points[nearest].t - graph.start) / span) * rect.width;
+      x = plot.left + ((points[nearest].t - graph.start) / span) * plot.width;
     } else if (graph.mode === "bars") {
       index = indexAt(fraction, primary.values.length, "bars");
       const span = Math.max(1, graph.end - graph.start);
       timestamp = graph.start + (index / primary.values.length) * span;
-      x = rect.left + ((index + 0.5) / primary.values.length) * rect.width;
+      x = plot.left + ((index + 0.5) / primary.values.length) * plot.width;
     } else {
       index = indexAt(fraction, primary.values.length, "line");
       const span = graph.end - graph.start;
@@ -623,10 +746,32 @@ export const mountGraphTips = (
           ? graph.start + (index / (primary.values.length - 1)) * span
           : graph.start;
       x =
-        rect.left +
+        plot.left +
         (primary.values.length > 1
-          ? (index / (primary.values.length - 1)) * rect.width
-          : rect.width / 2);
+          ? (index / (primary.values.length - 1)) * plot.width
+          : plot.width / 2);
+    }
+
+    // Do not report a point with no value: empty history buckets and
+    // isolated samples have no drawn line to point at.
+    const mode: GraphMode = graph.mode === "bars" ? "bars" : "line";
+    const hasValue = graph.series.some(
+      (entry) =>
+        entry.values[indexAt(fraction, entry.values.length, mode)] != null,
+    );
+    if (!hasValue) {
+      hideNow();
+      return false;
+    }
+
+    // And do not report a value when the pointer is nowhere near a segment
+    // that was actually drawn (a gap, or far above/below the line).
+    if (graph.mode !== "bars") {
+      const near = nearDrawnLine(chart, clientX, clientY);
+      if (near === false) {
+        hideNow();
+        return false;
+      }
     }
 
     fillTip(elements.tip, graph, index, fraction, timestamp, language());
@@ -652,7 +797,7 @@ export const mountGraphTips = (
   const onMove = (event: Event): void => {
     const pointer = event as PointerEvent;
     if (pointer.pointerType && pointer.pointerType !== "mouse") {
-      if (touchChart) showAt(touchChart, pointer.clientX);
+      if (touchChart) showAt(touchChart, pointer.clientX, pointer.clientY);
       return;
     }
     const target = event.target as Element | null;
@@ -661,7 +806,7 @@ export const mountGraphTips = (
       hideNow();
       return;
     }
-    showAt(chart, pointer.clientX);
+    showAt(chart, pointer.clientX, pointer.clientY);
   };
 
   const onPointerDown = (event: Event): void => {
@@ -678,7 +823,8 @@ export const mountGraphTips = (
       }
       touchChart = chart;
       suppressClick = true;
-      if (showAt(chart, pointer.clientX)) event.preventDefault();
+      if (showAt(chart, pointer.clientX, pointer.clientY))
+        event.preventDefault();
       return;
     }
 
