@@ -32,7 +32,6 @@ export class ArcusStrategyEditor extends HTMLElement {
 
   constructor() {
     super();
-    this.setAttribute("lang", "en");
     this.attachShadow({ mode: "open" });
     this.shadowRoot?.addEventListener("keydown", this.onKeyDown);
     this.render();
@@ -92,7 +91,7 @@ export class ArcusStrategyEditor extends HTMLElement {
         : "";
 
     root.innerHTML = `<style>${EDITOR_STYLES}</style>
-      <div class="wrap">
+      <div class="wrap" lang="en">
         <div>
           <h2>Arcus dashboard</h2>
           <p class="hint">Name the dashboard and the generated view, then configure the Arcus card that fills it.</p>
