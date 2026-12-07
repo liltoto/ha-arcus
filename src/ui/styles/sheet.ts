@@ -203,6 +203,8 @@ export const sheetStyles: Record<string, string> = {
   block: css({
     marginTop: "24px",
     "& > .block-label": { marginBottom: "12px" },
+    "& + .readings": { marginTop: "14px" },
+    "& + .mini-grid": { marginTop: "14px" },
     _compact: { marginTop: "20px" },
   }),
   "block-head": css({
@@ -234,6 +236,8 @@ export const sheetStyles: Record<string, string> = {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
     gap: "10px",
+    "& + .readings": { marginTop: "10px" },
+    "& + .mini-grid": { marginTop: "10px" },
     _phone: { gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))" },
   }),
   reading: css({
