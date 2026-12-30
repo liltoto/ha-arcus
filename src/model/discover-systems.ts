@@ -320,6 +320,30 @@ const discoverSolar = (hass: ArcusHass): SolarConfig | undefined => {
     "power",
     POWER_UNIT_RE,
   );
+  const gridBuy = findUnitMatch(
+    hass,
+    sensors,
+    /daily_energy_bought|energy_bought|grid.*bought|grid.*import|købt.*i_dag|kobt.*i_dag/i,
+    "energy",
+    ENERGY_UNIT_RE,
+    (id) => !/sold|sell|production|forecast/i.test(id),
+  );
+  const gridSell = findUnitMatch(
+    hass,
+    sensors,
+    /daily_energy_sold|energy_sold|grid.*sold|grid.*export|solgt.*i_dag/i,
+    "energy",
+    ENERGY_UNIT_RE,
+    (id) => !/bought|buy|production|forecast/i.test(id),
+  );
+  const houseLoad = findUnitMatch(
+    hass,
+    sensors,
+    /daily_energy_houseload|houseload|house.*load.*(?:energy|today)|husforbrug/i,
+    "energy",
+    ENERGY_UNIT_RE,
+    (id) => !/power|watt/i.test(id),
+  );
   const pv1 = findMatch(hass, sensors, /pv1.*power|mppt1/i);
   const pv2 = findMatch(hass, sensors, /pv2.*power|mppt2/i);
   const pv3 = findMatch(hass, sensors, /pv3.*power|mppt3/i);
@@ -346,6 +370,9 @@ const discoverSolar = (hass: ArcusHass): SolarConfig | undefined => {
   setIfDefined(solar, "batteryPower", batteryPower);
   setIfDefined(solar, "load", load);
   setIfDefined(solar, "grid", grid);
+  setIfDefined(solar, "gridBuy", gridBuy);
+  setIfDefined(solar, "gridSell", gridSell);
+  setIfDefined(solar, "houseLoad", houseLoad);
   setIfDefined(solar, "pv1", pv1);
   setIfDefined(solar, "pv2", pv2);
   setIfDefined(solar, "pv3", pv3);

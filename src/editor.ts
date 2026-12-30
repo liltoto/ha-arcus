@@ -232,6 +232,33 @@ const ENTITY_GROUPS: EntityGroup[] = [
         },
       },
       {
+        path: "solar.gridBuy",
+        label: "Grid bought today",
+        suggest: {
+          ...ENERGY_SENSOR,
+          name: /daily_energy_bought|energy_bought|grid.*bought|grid.*import|købt.*i_dag|kobt.*i_dag/i,
+          strict: true,
+        },
+      },
+      {
+        path: "solar.gridSell",
+        label: "Grid sold today",
+        suggest: {
+          ...ENERGY_SENSOR,
+          name: /daily_energy_sold|energy_sold|grid.*sold|grid.*export|solgt.*i_dag/i,
+          strict: true,
+        },
+      },
+      {
+        path: "solar.houseLoad",
+        label: "Home usage today",
+        suggest: {
+          ...ENERGY_SENSOR,
+          name: /daily_energy_houseload|houseload|house.*load.*(?:energy|today)|husforbrug/i,
+          strict: true,
+        },
+      },
+      {
         path: "solar.pv1",
         label: "PV string 1",
         suggest: {

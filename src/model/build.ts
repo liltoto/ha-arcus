@@ -532,6 +532,9 @@ const SOLAR_NUMERIC_KEYS = [
   "batteryCurrent",
   "batteryCharge",
   "batteryDischarge",
+  "gridBuy",
+  "gridSell",
+  "houseLoad",
   "batteryMinSoc",
   "batteryMaxSoc",
   "inverterTemperature",
@@ -588,6 +591,9 @@ const buildSolar = (
     totalProduction: null,
     month: null,
     year: null,
+    gridBuy: null,
+    gridSell: null,
+    houseLoad: null,
   };
 
   for (const key of SOLAR_NUMERIC_KEYS) {

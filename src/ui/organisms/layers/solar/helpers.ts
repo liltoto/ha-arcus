@@ -26,6 +26,7 @@ const SOLAR_TABS: readonly SolarTab[] = [
   "overblik",
   "produktion",
   "batteri",
+  "konvertering",
   "prognose",
   "afkast",
 ];
@@ -58,6 +59,9 @@ const SOLAR_VALUE_KEYS = [
   "batteryCurrent",
   "batteryCharge",
   "batteryDischarge",
+  "gridBuy",
+  "gridSell",
+  "houseLoad",
   "batteryMinSoc",
   "batteryMaxSoc",
   "inverterTemperature",
@@ -84,7 +88,7 @@ const SOLAR_VALUE_KEYS = [
   "paybackPercent",
 ] as const;
 
-const localeFor = (language: Language): string => {
+export const localeFor = (language: Language): string => {
   return language === "da" ? "da-DK" : "en-GB";
 };
 
@@ -152,7 +156,7 @@ export const historySeries = (
   }
 };
 
-const safeRaw = (
+export const safeRaw = (
   history: HistoryCache,
   id: string | undefined,
 ): HistoryRow[] => {
@@ -164,7 +168,7 @@ const safeRaw = (
   }
 };
 
-const rowTime = (row: HistoryRow): number => {
+export const rowTime = (row: HistoryRow): number => {
   const raw = row.lu ?? row.last_updated ?? row.lc ?? row.last_changed;
   if (typeof raw === "number") {
     return raw < 1e12 ? raw * 1000 : raw;
@@ -180,7 +184,7 @@ const rowTime = (row: HistoryRow): number => {
   return 0;
 };
 
-const localDayKey = (date: Date): string => {
+export const localDayKey = (date: Date): string => {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
     2,
     "0",
@@ -367,6 +371,17 @@ export const historyIdsFor = (
     add(config.batterySoc);
     add(config.batteryCharge);
     add(config.batteryDischarge);
+  } else if (sub === "konvertering") {
+    add(config.today);
+    add(config.batteryCharge);
+    add(config.batteryDischarge);
+    add(config.gridBuy);
+    add(config.gridSell);
+    add(config.houseLoad);
+    add(config.power);
+    add(config.load);
+    add(config.grid);
+    add(config.batteryPower);
   } else if (sub === "afkast") {
     add(config.savingsTotal);
   }
@@ -401,8 +416,18 @@ export const ensureHistory = (
     return;
   }
 
+  if (sub === "konvertering") {
+    request(historyIdsFor(config, sub), 24 * 30);
+    return;
+  }
+
   // Preload every non-payback tab so switching tabs is instant.
-  const tabs: readonly SolarTab[] = ["overblik", "produktion", "batteri"];
+  const tabs: readonly SolarTab[] = [
+    "overblik",
+    "produktion",
+    "batteri",
+    "konvertering",
+  ];
   const preload = tabs.flatMap((tab) => historyIdsFor(config, tab));
   request([...new Set(preload)], 24 * 7);
 };
