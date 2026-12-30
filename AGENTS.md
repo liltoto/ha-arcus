@@ -3,7 +3,7 @@
 Arcus is a Home Assistant Marketplace Dashboard plugin: one self-contained
 frontend bundle (`dist/arcus.js`), a dashboard strategy, and two visual editors.
 Single package, no monorepo. Published at `liltoto/ha-arcus`; current release
-`v0.7.3`. CI runs on Node 22 with pnpm 12; `tsc` is strict.
+`v0.8.0`. CI runs on Node 22 with pnpm 12; `tsc` is strict.
 
 ## Commands
 
@@ -22,7 +22,7 @@ Single package, no monorepo. Published at `liltoto/ha-arcus`; current release
   print width 80.
 - `pnpm run build` — production Panda CSS + minified `dist/arcus.js` (no
   sourcemap). Stop `pnpm run dev` first: the watcher can overwrite the build.
-- `pnpm run size` — fails above 420 KB gzip. Current bundle is ~403 KB.
+- `pnpm run size` — fails above 420 KB gzip. Current bundle is ~407 KB.
 - `pnpm run storybook` / `pnpm run build-storybook` — Storybook on `:6006`; CI
   gates the static build.
 - `pnpm run visual` — Playwright against `pnpm run dev`.

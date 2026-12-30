@@ -2,6 +2,20 @@
 
 All notable changes to Arcus are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.8.0 - 2026-12-31
+
+Solar conversion loss tab.
+
+### Added
+
+- A new **Konvertering** tab under Solceller shows the total conversion loss and efficiency for today, battery round-trip loss (charge, discharge, loss and efficiency) for today, 7 and 30 days, and the loss split across the five paths: solar → home, solar → battery, grid → battery, battery → home, and battery → grid.
+- The conversion tab includes a 7-day daily loss bar chart, a 30-day loss chart, and a note explaining the measured balance and estimated path split.
+- New optional `solar.gridBuy`, `solar.gridSell` and `solar.houseLoad` daily counters, with auto-discovery, config normalization, editor fields, and fixture/mock history.
+
+### Verified
+
+- 578 tests, coverage, typecheck, lint, Fallow gates, build, size budget (407.0 KB gzip), and Storybook.
+
 ## 0.7.3 - 2026-12-07
 
 Chart hover refinement.
