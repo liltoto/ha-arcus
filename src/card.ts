@@ -942,6 +942,9 @@ export class ArcusCard extends HTMLElement {
     add(solar?.gridL3);
     add(solar?.batteryCharge);
     add(solar?.batteryDischarge);
+    add(solar?.gridBuy);
+    add(solar?.gridSell);
+    add(solar?.houseLoad);
 
     for (const zone of this._model.heating) add(zone.entity.entityId);
     for (const zone of this._model.heatingReserve) add(zone.entity.entityId);

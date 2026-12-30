@@ -19,6 +19,7 @@ import { SegmentedTabs } from "../../molecules/SegmentedTabs";
 import { SheetHeader } from "../../molecules/SheetHeader";
 import { Stepper } from "../../molecules/Stepper";
 import { BatteryRing } from "./solar/BatteryRing";
+import { ConversionTab } from "./solar/ConversionTab";
 import { DayBars } from "./solar/DayBars";
 import { EnergyFlow } from "./solar/EnergyFlow";
 import { SolarArc } from "./solar/SolarArc";
@@ -560,6 +561,14 @@ const OverviewButtons = ({ ctx }: { ctx: SolarContext }) => {
         onClick={() => actions.navigate("sol/batteri")}
       >
         {t("sheet.tabBattery")}
+      </button>
+      <button
+        type="button"
+        className={c("btn small")}
+        data-nav="sol/konvertering"
+        onClick={() => actions.navigate("sol/konvertering")}
+      >
+        {t("sheet.tabConversion")}
       </button>
       <button
         type="button"
@@ -1264,6 +1273,18 @@ const SolarTabBody = ({
 }): ReactNode => {
   if (active === "produktion") return <SolarProduction ctx={ctx} />;
   if (active === "batteri") return <SolarBattery ctx={ctx} />;
+  if (active === "konvertering") {
+    return (
+      <ConversionTab
+        solar={ctx.solar}
+        config={ctx.config}
+        history={ctx.history}
+        t={ctx.t}
+        language={ctx.language}
+        now={ctx.now}
+      />
+    );
+  }
   if (active === "prognose") return <SolarForecast ctx={ctx} />;
   if (active === "afkast") return <SolarPayback ctx={ctx} />;
   return <SolarOverview ctx={ctx} />;
@@ -1354,9 +1375,11 @@ export const SolarBody = ({ route }: LayerBodyProps) => {
   const chartDays =
     active === "afkast"
       ? 365
-      : active === "batteri" || active === "produktion"
-        ? 7
-        : 1;
+      : active === "konvertering"
+        ? 30
+        : active === "batteri" || active === "produktion"
+          ? 7
+          : 1;
   useRangeEnsure(
     historyIdsFor(config.solar, active),
     Math.max(1, chartDays - range.days) * DAY_MS,
@@ -1371,6 +1394,7 @@ export const SolarBody = ({ route }: LayerBodyProps) => {
       { key: "overblik", label: t("sheet.tabOverview") },
       { key: "produktion", label: t("sheet.tabProduction") },
       { key: "batteri", label: t("sheet.tabBattery") },
+      { key: "konvertering", label: t("sheet.tabConversion") },
       { key: "prognose", label: t("sheet.tabForecast") },
       { key: "afkast", label: t("sheet.tabPayback") },
     ],

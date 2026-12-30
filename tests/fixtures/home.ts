@@ -146,6 +146,9 @@ const baseConfig = (): ArcusConfig => {
         "sensor.sunmate_io_pulse_ee40a0_pulse_daily_battery_charge",
       batteryDischarge:
         "sensor.sunmate_io_pulse_ee40a0_pulse_daily_battery_discharge",
+      gridBuy: "sensor.sunmate_io_pulse_ee40a0_pulse_daily_energy_bought",
+      gridSell: "sensor.sunmate_io_pulse_ee40a0_pulse_daily_energy_sold",
+      houseLoad: "sensor.sunmate_io_pulse_ee40a0_pulse_daily_energy_houseload",
       batteryMinSoc: "number.sunmate_io_pulse_ee40a0_pulse_battery_min_soc",
       batteryMaxSoc: "number.sunmate_io_pulse_ee40a0_pulse_battery_max_soc",
 

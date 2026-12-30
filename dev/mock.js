@@ -154,7 +154,7 @@ export const makeHass = (overrides = {}) => {
     unit_of_measurement: "kWh",
     friendly_name: "Produktion i dag",
   });
-  add("sensor.sunmate_io_pulse_ee40a0_pulse_daily_energy_houseload", 0.9, {
+  add("sensor.sunmate_io_pulse_ee40a0_pulse_daily_energy_houseload", 13.27, {
     unit_of_measurement: "kWh",
     friendly_name: "Husforbrug i dag",
   });
@@ -1891,9 +1891,11 @@ const makeHistory = (ids, start, end) => {
       else if (id.includes("battery_soc"))
         v = 27 + 16 * Math.sin(((h - 2) / 24) * Math.PI * 2);
       else if (id.includes("battery_voltage")) v = 51 + 1.2 * Math.sin(x / 8);
-      else if (id.includes("battery_charge")) v = 4.2 + 1.2 * Math.sin(x / 20);
-      else if (id.includes("battery_discharge"))
-        v = 3.1 + 0.9 * Math.sin(x / 18 + 1);
+      else if (id.includes("battery_charge")) v = (h / 24) * 4.2;
+      else if (id.includes("battery_discharge")) v = (h / 24) * 3.1;
+      else if (id.includes("daily_energy_bought")) v = (h / 24) * 0.3;
+      else if (id.includes("daily_energy_sold")) v = (h / 24) * 0.3;
+      else if (id.includes("daily_energy_houseload")) v = (h / 24) * 13.27;
       else if (id.includes("daily_production")) v = (h / 24) * 15.2;
       else if (id.includes("grid_current_a_l1"))
         v = 1.0 + 0.5 * Math.sin(x / 3 + 0.2);

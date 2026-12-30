@@ -141,6 +141,18 @@ describe("discoverSystems", () => {
         device_class: "power",
         unit_of_measurement: "W",
       }),
+      "sensor.grid_energy_bought": state("1.2", {
+        device_class: "energy",
+        unit_of_measurement: "kWh",
+      }),
+      "sensor.grid_energy_sold": state("2.4", {
+        device_class: "energy",
+        unit_of_measurement: "kWh",
+      }),
+      "sensor.house_load_energy_today": state("12.5", {
+        device_class: "energy",
+        unit_of_measurement: "kWh",
+      }),
     });
     const solar = discoverSystems(hass, config()).solar;
     expect(solar?.today).toBe("sensor.solar_energy_production_today");
@@ -149,6 +161,9 @@ describe("discoverSystems", () => {
     expect(solar?.batteryPower).toBe("sensor.battery_power");
     expect(solar?.load).toBe("sensor.house_load_power");
     expect(solar?.grid).toBe("sensor.grid_power");
+    expect(solar?.gridBuy).toBe("sensor.grid_energy_bought");
+    expect(solar?.gridSell).toBe("sensor.grid_energy_sold");
+    expect(solar?.houseLoad).toBe("sensor.house_load_energy_today");
   });
 
   test("never mistakes a door sensor battery for a home battery", () => {

@@ -29,6 +29,10 @@ export const Battery: Story = {
   args: { route: { base: "sol", sub: "batteri" } },
 };
 
+export const Conversion: Story = {
+  args: { route: { base: "sol", sub: "konvertering" } },
+};
+
 export const Forecast: Story = {
   args: { route: { base: "sol", sub: "prognose" } },
 };

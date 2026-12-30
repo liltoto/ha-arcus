@@ -91,7 +91,7 @@ describe("SolarBody", () => {
 
     const tabs = container.querySelector(".sheet-tabs") as HTMLElement;
     expect(tabs).not.toBeNull();
-    expect(within(tabs).getAllByRole("button")).toHaveLength(5);
+    expect(within(tabs).getAllByRole("button")).toHaveLength(6);
     expect(tabs.querySelector(".tab.active")).toHaveAttribute(
       "data-tab",
       "overblik",
@@ -126,6 +126,7 @@ describe("SolarBody", () => {
     const expected: Array<[string, string]> = [
       ["Produktion", "sol/produktion"],
       ["Batteri", "sol/batteri"],
+      ["Konvertering", "sol/konvertering"],
       ["Prognose", "sol/prognose"],
       ["Afkast", "sol/afkast"],
       ["Overblik", "sol"],
@@ -220,6 +221,64 @@ describe("SolarBody", () => {
     expect(
       container.querySelector('[data-chart="solar-soc-7d"]'),
     ).not.toBeNull();
+  });
+
+  it("renders the conversion tab with periods, paths, and charts", () => {
+    const { container } = renderSolar("konvertering");
+
+    expect(container.querySelector(".tab.active")).toHaveAttribute(
+      "data-tab",
+      "konvertering",
+    );
+    expect(screen.getByText("Konverteringstab i dag")).toBeInTheDocument();
+    const bigRead = container.querySelector(".big-read") as HTMLElement;
+    expect(bigRead).toHaveTextContent("0,90");
+    expect(
+      screen.getByText(/Virkningsgrad 95 % · samlet energiregnskab/),
+    ).toBeInTheDocument();
+
+    expect(screen.getByText("Batteri → hus · I dag")).toBeInTheDocument();
+    expect(screen.getByText("Batteri → hus · 7 dage")).toBeInTheDocument();
+    expect(screen.getByText("Batteri → hus · 30 dage")).toBeInTheDocument();
+    expect(screen.getByText("Tab pr. vej · i dag")).toBeInTheDocument();
+    for (const label of [
+      "Sol → hus",
+      "Sol → batteri",
+      "Net → batteri",
+      "Batteri → net",
+    ]) {
+      expect(screen.getByText(label)).toBeInTheDocument();
+    }
+    expect(screen.getByText("Konverteringstab pr. dag · 7 dage")).toBeVisible();
+    expect(screen.getByText("Konverteringstab · 30 dage")).toBeVisible();
+
+    const bars = container.querySelector(
+      '[data-bars="solarWeek"]',
+    ) as HTMLElement;
+    expect(bars).not.toBeNull();
+    expect(bars.querySelectorAll(".day")).toHaveLength(1);
+    expect(
+      container.querySelector('[data-chart="solar-conversion-30d"]'),
+    ).not.toBeNull();
+  });
+
+  it("falls back to an em dash when conversion counters are missing", () => {
+    const base = baseModel();
+    const solar = {
+      ...base.solar!,
+      today: null,
+      batteryCharge: null,
+      batteryDischarge: null,
+      gridBuy: null,
+      gridSell: null,
+      houseLoad: null,
+    };
+    const { container } = renderSolar("konvertering", {
+      model: { ...base, solar },
+    });
+
+    expect(container.querySelector(".big-read")).toHaveTextContent("–");
+    expect(container.querySelector(".row-val")).toHaveTextContent("–");
   });
 
   it("renders the forecast arc and the 48-hour forecast chart", () => {
@@ -502,6 +561,31 @@ describe("SolarBody", () => {
       String(PAST_RANGE.end - 365 * 86_400_000),
     );
     expect(year).toHaveAttribute("data-gt1", String(PAST_RANGE.end));
+  });
+
+  it("loads 30 days of history for the conversion tab", async () => {
+    const { history, ensureRange } = makeHistory();
+    renderSolar("konvertering", { history, range: PAST_RANGE });
+
+    await waitFor(() => {
+      expect(ensureRange).toHaveBeenCalled();
+    });
+    const [ids, start, end] = ensureRange.mock.calls[0] as unknown as [
+      string[],
+      number,
+      number,
+    ];
+    expect(ids).toContain(
+      "sensor.sunmate_io_pulse_ee40a0_pulse_daily_energy_bought",
+    );
+    expect(ids).toContain(
+      "sensor.sunmate_io_pulse_ee40a0_pulse_daily_energy_sold",
+    );
+    expect(ids).toContain(
+      "sensor.sunmate_io_pulse_ee40a0_pulse_daily_energy_houseload",
+    );
+    expect(start).toBe(PAST_RANGE.start - 29 * 86_400_000);
+    expect(end).toBe(PAST_RANGE.end);
   });
 
   it("shows the seven days ending on the anchor in the production bars", () => {

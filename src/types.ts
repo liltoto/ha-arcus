@@ -259,6 +259,9 @@ export interface SolarConfig {
   batteryCurrent?: string;
   batteryCharge?: string;
   batteryDischarge?: string;
+  gridBuy?: string;
+  gridSell?: string;
+  houseLoad?: string;
   batteryMinSoc?: string;
   batteryMaxSoc?: string;
 
@@ -624,6 +627,9 @@ export interface SolarModel {
   batteryCurrent?: number | null;
   batteryCharge?: number | null;
   batteryDischarge?: number | null;
+  gridBuy?: number | null;
+  gridSell?: number | null;
+  houseLoad?: number | null;
   batteryMinSoc?: number | null;
   batteryMaxSoc?: number | null;
   inverterTemperature?: number | null;
@@ -891,6 +897,7 @@ export type SolarTab =
   | "overblik"
   | "produktion"
   | "batteri"
+  | "konvertering"
   | "prognose"
   | "afkast";
 
